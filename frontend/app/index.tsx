@@ -115,10 +115,8 @@ export default function Index() {
 
               {/* Input Section */}
               {!analysisResult && (
-                <MotiView
-                  from={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ type: 'timing', duration: 500, delay: 200 }}
+                <Animated.View
+                  entering={FadeInUp.duration(500).delay(300)}
                   style={styles.inputSection}
                 >
                   <GlassCard style={styles.inputCard}>
