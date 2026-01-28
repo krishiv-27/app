@@ -105,16 +105,13 @@ export default function Index() {
               keyboardShouldPersistTaps="handled"
             >
               {/* Header */}
-              <View style={styles.header}>
-                <MotiView
-                  from={{ opacity: 0, translateY: -20 }}
-                  animate={{ opacity: 1, translateY: 0 }}
-                  transition={{ type: 'timing', duration: 600 }}
-                >
-                  <Text style={styles.title}>CivicBridge</Text>
-                  <Text style={styles.subtitle}>AI-Driven Legislative Simplification</Text>
-                </MotiView>
-              </View>
+              <Animated.View 
+                entering={FadeInDown.duration(600).delay(100)}
+                style={styles.header}
+              >
+                <Text style={styles.title}>CivicBridge</Text>
+                <Text style={styles.subtitle}>AI-Driven Legislative Simplification</Text>
+              </Animated.View>
 
               {/* Input Section */}
               {!analysisResult && (
