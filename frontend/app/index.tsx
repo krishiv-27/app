@@ -16,7 +16,6 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import GlassCard from '../components/GlassCard';
 import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
-import Constants from 'expo-constants';
 import { Ionicons } from '@expo/vector-icons';
 
 interface AnalysisResult {
@@ -31,7 +30,8 @@ export default function Index() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const backendUrl = Constants.expoConfig?.extra?.EXPO_BACKEND_URL || 'http://localhost:8001';
+  // Backend URL - uses relative path which gets proxied by ingress
+  const backendUrl = '';
 
   const analyzeText = async () => {
     if (!inputText.trim()) {
