@@ -30,8 +30,17 @@ export default function Index() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Backend URL - uses direct localhost for development
-  const backendUrl = 'http://localhost:8001';
+  // Backend URL - for web use /api (proxied), for native use direct URL
+  const getBackendUrl = () => {
+    if (Platform.OS === 'web') {
+      // On web, use the same origin with /api prefix (will be proxied by ingress)
+      return window.location.origin;
+    }
+    // On native (iOS/Android), use localhost or your deployment URL
+    return 'http://localhost:8001';
+  };
+
+  const backendUrl = getBackendUrl();
 
   const analyzeText = async () => {
     if (!inputText.trim()) {
