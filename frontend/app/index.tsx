@@ -158,10 +158,8 @@ export default function Index() {
 
               {/* Analysis Result */}
               {analysisResult && (
-                <MotiView
-                  from={{ opacity: 0, translateY: 20 }}
-                  animate={{ opacity: 1, translateY: 0 }}
-                  transition={{ type: 'timing', duration: 600 }}
+                <Animated.View
+                  entering={FadeIn.duration(600)}
                   style={styles.resultSection}
                 >
                   {/* Impact Score */}
