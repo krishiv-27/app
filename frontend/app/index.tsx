@@ -215,7 +215,7 @@ export default function Index() {
                     <Ionicons name="refresh" size={20} color="#60A5FA" style={styles.buttonIcon} />
                     <Text style={styles.resetButtonText}>Analyze New Text</Text>
                   </TouchableOpacity>
-                </MotiView>
+                </Animated.View>
               )}
             </ScrollView>
           </KeyboardAvoidingView>
