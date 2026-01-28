@@ -153,7 +153,7 @@ export default function Index() {
                       )}
                     </TouchableOpacity>
                   </GlassCard>
-                </MotiView>
+                </Animated.View>
               )}
 
               {/* Analysis Result */}
