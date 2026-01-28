@@ -30,8 +30,8 @@ export default function Index() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Backend URL - uses relative path which gets proxied by ingress
-  const backendUrl = '';
+  // Backend URL - uses direct localhost for development
+  const backendUrl = 'http://localhost:8001';
 
   const analyzeText = async () => {
     if (!inputText.trim()) {
