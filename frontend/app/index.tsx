@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   Text,
@@ -15,7 +15,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import GlassCard from '../components/GlassCard';
-import { MotiView } from 'moti';
+import Animated, { FadeIn, FadeInDown, FadeInUp } from 'react-native-reanimated';
 import Constants from 'expo-constants';
 import { Ionicons } from '@expo/vector-icons';
 
