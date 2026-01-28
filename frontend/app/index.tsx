@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -75,10 +75,10 @@ export default function Index() {
   };
 
   const getImpactColor = (score: number) => {
-    if (score <= 3) return '#4ADE80';
-    if (score <= 6) return '#FBBF24';
-    if (score <= 8) return '#FB923C';
-    return '#EF4444';
+    if (score <= 3) return '#4ADE80'; // Green
+    if (score <= 6) return '#FBBF24'; // Yellow
+    if (score <= 8) return '#FB923C'; // Orange
+    return '#DC143C'; // Crimson Red
   };
 
   const getImpactLabel = (score: number) => {
@@ -91,7 +91,7 @@ export default function Index() {
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#0A192F', '#002147']}
+        colors={['#002868', '#003B8E', '#1E3A8A']}
         style={styles.gradient}
       >
         <StatusBar style="light" />
@@ -104,13 +104,26 @@ export default function Index() {
               contentContainerStyle={styles.scrollContent}
               keyboardShouldPersistTaps="handled"
             >
-              {/* Header */}
+              {/* Header with Stars */}
               <Animated.View 
                 entering={FadeInDown.duration(600).delay(100)}
                 style={styles.header}
               >
-                <Text style={styles.title}>CivicBridge</Text>
-                <Text style={styles.subtitle}>AI-Driven Legislative Simplification</Text>
+                <View style={styles.titleContainer}>
+                  <View style={styles.starRow}>
+                    <Ionicons name="star" size={16} color="#FFFFFF" />
+                    <Ionicons name="star" size={16} color="#FFFFFF" style={styles.starSpacing} />
+                    <Ionicons name="star" size={16} color="#FFFFFF" style={styles.starSpacing} />
+                  </View>
+                  <Text style={styles.title}>CivicBridge</Text>
+                  <View style={styles.redStripe} />
+                  <Text style={styles.subtitle}>AI-Driven Legislative Simplification</Text>
+                  <View style={styles.starRow}>
+                    <Ionicons name="star" size={16} color="#FFFFFF" />
+                    <Ionicons name="star" size={16} color="#FFFFFF" style={styles.starSpacing} />
+                    <Ionicons name="star" size={16} color="#FFFFFF" style={styles.starSpacing} />
+                  </View>
+                </View>
               </Animated.View>
 
               {/* Input Section */}
@@ -120,11 +133,14 @@ export default function Index() {
                   style={styles.inputSection}
                 >
                   <GlassCard style={styles.inputCard}>
-                    <Text style={styles.label}>Legislative Text</Text>
+                    <View style={styles.labelContainer}>
+                      <Ionicons name="document-text-outline" size={20} color="#DC143C" />
+                      <Text style={styles.label}>Legislative Text</Text>
+                    </View>
                     <TextInput
                       style={styles.textInput}
                       placeholder="Paste legislative text here..."
-                      placeholderTextColor="rgba(255, 255, 255, 0.4)"
+                      placeholderTextColor="rgba(255, 255, 255, 0.5)"
                       multiline
                       value={inputText}
                       onChangeText={setInputText}
@@ -132,7 +148,10 @@ export default function Index() {
                     />
                     
                     {error ? (
-                      <Text style={styles.errorText}>{error}</Text>
+                      <View style={styles.errorContainer}>
+                        <Ionicons name="alert-circle" size={16} color="#DC143C" />
+                        <Text style={styles.errorText}>{error}</Text>
+                      </View>
                     ) : null}
 
                     <TouchableOpacity
@@ -144,11 +163,11 @@ export default function Index() {
                       disabled={!inputText.trim() || loading}
                     >
                       {loading ? (
-                        <ActivityIndicator color="#0A192F" />
+                        <ActivityIndicator color="#FFFFFF" />
                       ) : (
                         <>
-                          <Ionicons name="sparkles" size={20} color="#0A192F" style={styles.buttonIcon} />
-                          <Text style={styles.analyzeButtonText}>Analyze</Text>
+                          <Ionicons name="analytics" size={20} color="#FFFFFF" style={styles.buttonIcon} />
+                          <Text style={styles.analyzeButtonText}>Analyze Legislation</Text>
                         </>
                       )}
                     </TouchableOpacity>
@@ -164,12 +183,16 @@ export default function Index() {
                 >
                   {/* Impact Score */}
                   <GlassCard style={styles.impactCard}>
-                    <View style={styles.impactHeader}>
-                      <Ionicons name="analytics" size={24} color="#60A5FA" />
-                      <Text style={styles.impactTitle}>Impact Assessment</Text>
+                    <View style={styles.cardHeader}>
+                      <Ionicons name="shield-checkmark" size={24} color="#DC143C" />
+                      <Text style={styles.cardTitle}>Impact Assessment</Text>
                     </View>
+                    <View style={styles.redDivider} />
                     <View style={styles.impactScoreContainer}>
-                      <View style={styles.scoreCircle}>
+                      <View style={[
+                        styles.scoreCircle,
+                        { borderColor: getImpactColor(analysisResult.impact_score) }
+                      ]}>
                         <Text style={[
                           styles.scoreNumber,
                           { color: getImpactColor(analysisResult.impact_score) }
@@ -178,33 +201,42 @@ export default function Index() {
                         </Text>
                         <Text style={styles.scoreMax}>/10</Text>
                       </View>
-                      <Text style={[
-                        styles.impactLabel,
-                        { color: getImpactColor(analysisResult.impact_score) }
+                      <View style={[
+                        styles.impactBadge,
+                        { backgroundColor: getImpactColor(analysisResult.impact_score) + '20' }
                       ]}>
-                        {getImpactLabel(analysisResult.impact_score)}
-                      </Text>
+                        <Text style={[
+                          styles.impactLabel,
+                          { color: getImpactColor(analysisResult.impact_score) }
+                        ]}>
+                          {getImpactLabel(analysisResult.impact_score)}
+                        </Text>
+                      </View>
                     </View>
                   </GlassCard>
 
                   {/* Summary */}
                   <GlassCard style={styles.summaryCard}>
-                    <View style={styles.sectionHeader}>
-                      <Ionicons name="document-text" size={22} color="#60A5FA" />
-                      <Text style={styles.sectionTitle}>Summary</Text>
+                    <View style={styles.cardHeader}>
+                      <Ionicons name="newspaper-outline" size={22} color="#DC143C" />
+                      <Text style={styles.cardTitle}>Summary</Text>
                     </View>
+                    <View style={styles.redDivider} />
                     <Text style={styles.summaryText}>{analysisResult.summary}</Text>
                   </GlassCard>
 
                   {/* Key Takeaways */}
                   <GlassCard style={styles.takeawaysCard}>
-                    <View style={styles.sectionHeader}>
-                      <Ionicons name="list" size={22} color="#60A5FA" />
-                      <Text style={styles.sectionTitle}>Key Takeaways</Text>
+                    <View style={styles.cardHeader}>
+                      <Ionicons name="list-circle" size={22} color="#DC143C" />
+                      <Text style={styles.cardTitle}>Key Takeaways</Text>
                     </View>
+                    <View style={styles.redDivider} />
                     {analysisResult.key_takeaways.map((takeaway, index) => (
                       <View key={index} style={styles.takeawayItem}>
-                        <View style={styles.bulletPoint} />
+                        <View style={styles.starBullet}>
+                          <Ionicons name="star" size={12} color="#DC143C" />
+                        </View>
                         <Text style={styles.takeawayText}>{takeaway}</Text>
                       </View>
                     ))}
@@ -212,11 +244,19 @@ export default function Index() {
 
                   {/* Reset Button */}
                   <TouchableOpacity style={styles.resetButton} onPress={reset}>
-                    <Ionicons name="refresh" size={20} color="#60A5FA" style={styles.buttonIcon} />
-                    <Text style={styles.resetButtonText}>Analyze New Text</Text>
+                    <Ionicons name="refresh-circle" size={20} color="#FFFFFF" style={styles.buttonIcon} />
+                    <Text style={styles.resetButtonText}>Analyze New Legislation</Text>
                   </TouchableOpacity>
                 </Animated.View>
               )}
+
+              {/* Footer Badge */}
+              <View style={styles.footer}>
+                <View style={styles.badgeContainer}>
+                  <Ionicons name="ribbon" size={16} color="#DC143C" />
+                  <Text style={styles.badgeText}>Congressional App Challenge</Text>
+                </View>
+              </View>
             </ScrollView>
           </KeyboardAvoidingView>
         </SafeAreaView>
@@ -246,18 +286,37 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     marginTop: 20,
   },
+  titleContainer: {
+    alignItems: 'center',
+  },
+  starRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 8,
+  },
+  starSpacing: {
+    marginLeft: 16,
+  },
   title: {
-    fontSize: 36,
+    fontSize: 38,
     fontWeight: 'bold',
     color: '#FFFFFF',
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: 4,
+    letterSpacing: 1,
+  },
+  redStripe: {
+    width: 120,
+    height: 3,
+    backgroundColor: '#DC143C',
+    marginVertical: 8,
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '300',
-    color: 'rgba(255, 255, 255, 0.7)',
+    color: '#FFFFFF',
     textAlign: 'center',
+    letterSpacing: 0.5,
   },
   inputSection: {
     marginBottom: 24,
@@ -265,46 +324,65 @@ const styles = StyleSheet.create({
   inputCard: {
     padding: 24,
   },
-  label: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#FFFFFF',
+  labelContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 12,
   },
+  label: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    marginLeft: 8,
+  },
   textInput: {
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
     borderRadius: 12,
     padding: 16,
     color: '#FFFFFF',
     fontSize: 15,
     minHeight: 180,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(220, 20, 60, 0.3)',
     marginBottom: 16,
   },
-  errorText: {
-    color: '#EF4444',
-    fontSize: 14,
+  errorContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 12,
   },
+  errorText: {
+    color: '#DC143C',
+    fontSize: 14,
+    marginLeft: 6,
+    flex: 1,
+  },
   analyzeButton: {
-    backgroundColor: '#60A5FA',
+    backgroundColor: '#DC143C',
     borderRadius: 12,
-    padding: 16,
+    padding: 18,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    shadowColor: '#DC143C',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
   },
   analyzeButtonDisabled: {
-    backgroundColor: 'rgba(96, 165, 250, 0.3)',
+    backgroundColor: 'rgba(220, 20, 60, 0.4)',
+    shadowOpacity: 0,
+    elevation: 0,
   },
   buttonIcon: {
     marginRight: 8,
   },
   analyzeButtonText: {
-    color: '#0A192F',
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
+    letterSpacing: 0.5,
   },
   resultSection: {
     gap: 20,
@@ -312,62 +390,65 @@ const styles = StyleSheet.create({
   impactCard: {
     padding: 24,
   },
-  impactHeader: {
+  cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 12,
   },
-  impactTitle: {
+  cardTitle: {
     fontSize: 18,
     fontWeight: '700',
     color: '#FFFFFF',
-    marginLeft: 8,
+    marginLeft: 10,
+    letterSpacing: 0.5,
+  },
+  redDivider: {
+    height: 2,
+    backgroundColor: '#DC143C',
+    marginBottom: 20,
+    width: 60,
   },
   impactScoreContainer: {
     alignItems: 'center',
   },
   scoreCircle: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
+    width: 130,
+    height: 130,
+    borderRadius: 65,
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderWidth: 3,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    borderWidth: 4,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 16,
+    marginBottom: 20,
   },
   scoreNumber: {
-    fontSize: 48,
+    fontSize: 52,
     fontWeight: 'bold',
   },
   scoreMax: {
     fontSize: 18,
-    color: 'rgba(255, 255, 255, 0.5)',
+    color: 'rgba(255, 255, 255, 0.6)',
     fontWeight: '300',
   },
+  impactBadge: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 255, 255, 0.2)',
+  },
   impactLabel: {
-    fontSize: 20,
-    fontWeight: '600',
+    fontSize: 18,
+    fontWeight: '700',
+    letterSpacing: 0.5,
   },
   summaryCard: {
     padding: 24,
   },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    marginLeft: 8,
-  },
   summaryText: {
     fontSize: 15,
     lineHeight: 24,
-    color: 'rgba(255, 255, 255, 0.9)',
+    color: '#FFFFFF',
     fontWeight: '300',
   },
   takeawaysCard: {
@@ -378,35 +459,58 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     marginBottom: 16,
   },
-  bulletPoint: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#60A5FA',
-    marginTop: 8,
+  starBullet: {
+    marginTop: 4,
     marginRight: 12,
+    width: 20,
+    alignItems: 'center',
   },
   takeawayText: {
     flex: 1,
     fontSize: 15,
     lineHeight: 22,
-    color: 'rgba(255, 255, 255, 0.9)',
+    color: '#FFFFFF',
     fontWeight: '300',
   },
   resetButton: {
-    backgroundColor: 'rgba(96, 165, 250, 0.1)',
+    backgroundColor: '#DC143C',
     borderRadius: 12,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: '#60A5FA',
+    padding: 18,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 8,
+    shadowColor: '#DC143C',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
   },
   resetButtonText: {
-    color: '#60A5FA',
+    color: '#FFFFFF',
     fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
+  footer: {
+    marginTop: 32,
+    alignItems: 'center',
+  },
+  badgeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(220, 20, 60, 0.3)',
+  },
+  badgeText: {
+    color: '#FFFFFF',
+    fontSize: 13,
     fontWeight: '600',
+    marginLeft: 8,
+    letterSpacing: 0.5,
   },
 });
